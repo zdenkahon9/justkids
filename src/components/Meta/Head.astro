@@ -30,7 +30,7 @@ const pageTitle = defaultSeo.pageTitle(title);
   {!ENV.IS_PRODUCTION && <DisallowRobots />}
   <Favicon />
   <CanonicalLink />
-  {ENV.IS_PRODUCTION && !ENV.IS_LOCAL && <Analytics />}
+  {!ENV.IS_LOCAL && ["production", "staging"].includes(ENV.ENV_NAME) && <Analytics />}
   <OpenGraph
     title={pageTitle}
     description={description}
